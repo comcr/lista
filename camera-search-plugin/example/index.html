@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Demo — Búsqueda con la cámara</title>
+  <link rel="stylesheet" href="../src/camera-search.css" />
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 640px; margin: 40px auto; padding: 0 20px; color: #111827; }
+    h1 { font-size: 22px; }
+    code { background: #f3f4f6; padding: 2px 6px; border-radius: 4px; }
+    #resultado { margin-top: 20px; padding: 16px; background: #f9fafb; border-radius: 10px; min-height: 24px; }
+  </style>
+</head>
+<body>
+  <h1>Búsqueda con la cámara 📷</h1>
+  <p>Abre esta página en tu <strong>celular</strong> (con HTTPS) y toca el botón flotante de abajo a la derecha.</p>
+  <p>Apunta a un <strong>código de barras / QR</strong> y se detecta automáticamente. Para búsqueda por imagen (IA),
+     configura <code>visionEndpoint</code>.</p>
+
+  <div id="resultado">El resultado de la búsqueda aparecerá aquí…</div>
+
+  <script src="../src/camera-search.js"></script>
+  <script>
+    CameraSearch.init({
+      mode: 'auto',
+      // Opción A: redirigir a tu página de búsqueda
+      // searchUrl: 'https://tusitio.com/buscar?q={query}',
+
+      // Opción B: manejar el resultado tú mismo
+      onResult: function (query, meta) {
+        document.getElementById('resultado').textContent =
+          'Detectado (' + meta.source + '): ' + query;
+        // Aquí llamarías a la búsqueda de tu sitio, p. ej.:
+        // window.location.href = '/buscar?q=' + encodeURIComponent(query);
+      },
+
+      // Para habilitar búsqueda por imagen con IA, descomenta y apunta a tu backend:
+      // visionEndpoint: '/api/vision-search'
+    });
+  </script>
+</body>
+</html>
