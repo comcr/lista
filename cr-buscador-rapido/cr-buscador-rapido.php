@@ -1,10 +1,10 @@
 <?php
 /*
-Plugin Name: CR – Buscador Rápido (v3.36.12)
+Plugin Name: CR – Buscador Rápido (v3.36.13)
 Description: Buscador rápido con 10 resultados. Añade simples/variables por AJAX (endpoint propio), devuelve fragments oficiales y refresca el mini-carrito/sidecart. Caja 1200px con margen superior en desktop (60px) y 3px en móvil, imágenes grandes, botones centrados, "Mostrar todo" centrado, productos simples en una sola línea, filas alternadas azul más oscuro desde el primer producto, precios de variaciones visibles (primera variación por defecto y se actualizan dinámicamente), inputs sin flechitas, y botón “Ver carrito” aparece solo después de añadir y abre el sidecart flotante. Muestra TODOS los precios escalonados (Mayor, Caja, Cajón, …) si existe WooCommerce Tiered Price Table. v3.10.21: parser de tiers tolerante a múltiples formatos de claves (quantity/qty/min_qty/quantity_min/from/…, price/amount/value/…) y fallback al padre cuando la variación no tiene tiers propios.
-Version: 3.36.12
+Version: 3.36.13
 Author: Cr
-Changelog: v3.14.0: al pulsar Enter los resultados se muestran en un popup/modal sobre la misma página en lugar de redirigir. v3.15.0: el popup ahora es una rejilla de tarjetas tipo catálogo (imagen con badge "Cód:", pastillas Mayor/Caja/Cajón clicables que fijan la cantidad, stepper y botón Añadir / Seleccionar opción). Se envían SKU y tramos estructurados en la respuesta AJAX. v3.16.0: botón "Cargar más resultados" en el popup (paginación de 12 en 12, hasta 48 resultados) y el botón "Ver carrito" cierra el popup y abre el carrito flotante (sidecart). v3.36.0: corrige cantidades por grupo; un producto con step 10 comienza en 10 y avanza 10, 20, 30, con normalización también al añadir al carrito. v3.36.1: el selector de variaciones muestra únicamente el nombre de la variación, sin incluir el precio dentro de cada opción. v3.36.2: al pulsar Enter se abre la página normal de resultados de productos y ya no el popup. v3.36.3: elimina del selector las variaciones sin nombre o con atributos vacíos, mostrando solamente opciones escritas. v3.36.4: Enter abre una página propia de resultados del plugin, conserva el término buscado y muestra únicamente los productos encontrados con las mismas tarjetas de compra, evitando que el tema cargue todos los productos de la tienda. v3.36.5: oculta completamente la barra de búsqueda dentro de la página propia de resultados. v3.36.6: elimina el segundo botón duplicado “Ver carrito” en las tarjetas y centra el enlace superior que añade WooCommerce. v3.36.7: centra vertical y horizontalmente el texto del botón Añadir al carrito. v3.36.8: corrige que al añadir un producto el desplegable de resultados se movía a la izquierda y quedaba desarmado: la caja se reancla al redimensionar/desplazar y tras refrescar fragments, y el posicionamiento usa clientWidth para no provocar scroll horizontal. v3.36.9: intento previo que ocultaba el enlace "Ver carrito" del desplegable. v3.36.10: en lugar de ocultarlo, el enlace "Ver carrito" del desplegable se mantiene visible pero se fuerza al flujo normal (position:static, sin float) y se coloca centrado debajo del botón Añadir, para que no tape la foto ni los precios. v3.36.11: se oculta el enlace "Ver carrito" que inyecta WooCommerce/el tema (caía descolocado y descuadraba la fila) y se usa uno propio colocado justo al lado del botón Añadir, sin tapar imagen ni precios. v3.36.12: rendimiento — los productos variables ya no cargan get_available_variations() en la búsqueda (era lo más lento); igual que en la tienda se muestran con "Seleccionar opciones" que lleva a la ficha, sin abrir las variaciones dentro de los resultados.
+Changelog: v3.14.0: al pulsar Enter los resultados se muestran en un popup/modal sobre la misma página en lugar de redirigir. v3.15.0: el popup ahora es una rejilla de tarjetas tipo catálogo (imagen con badge "Cód:", pastillas Mayor/Caja/Cajón clicables que fijan la cantidad, stepper y botón Añadir / Seleccionar opción). Se envían SKU y tramos estructurados en la respuesta AJAX. v3.16.0: botón "Cargar más resultados" en el popup (paginación de 12 en 12, hasta 48 resultados) y el botón "Ver carrito" cierra el popup y abre el carrito flotante (sidecart). v3.36.0: corrige cantidades por grupo; un producto con step 10 comienza en 10 y avanza 10, 20, 30, con normalización también al añadir al carrito. v3.36.1: el selector de variaciones muestra únicamente el nombre de la variación, sin incluir el precio dentro de cada opción. v3.36.2: al pulsar Enter se abre la página normal de resultados de productos y ya no el popup. v3.36.3: elimina del selector las variaciones sin nombre o con atributos vacíos, mostrando solamente opciones escritas. v3.36.4: Enter abre una página propia de resultados del plugin, conserva el término buscado y muestra únicamente los productos encontrados con las mismas tarjetas de compra, evitando que el tema cargue todos los productos de la tienda. v3.36.5: oculta completamente la barra de búsqueda dentro de la página propia de resultados. v3.36.6: elimina el segundo botón duplicado “Ver carrito” en las tarjetas y centra el enlace superior que añade WooCommerce. v3.36.7: centra vertical y horizontalmente el texto del botón Añadir al carrito. v3.36.8: corrige que al añadir un producto el desplegable de resultados se movía a la izquierda y quedaba desarmado: la caja se reancla al redimensionar/desplazar y tras refrescar fragments, y el posicionamiento usa clientWidth para no provocar scroll horizontal. v3.36.9: intento previo que ocultaba el enlace "Ver carrito" del desplegable. v3.36.10: en lugar de ocultarlo, el enlace "Ver carrito" del desplegable se mantiene visible pero se fuerza al flujo normal (position:static, sin float) y se coloca centrado debajo del botón Añadir, para que no tape la foto ni los precios. v3.36.11: se oculta el enlace "Ver carrito" que inyecta WooCommerce/el tema (caía descolocado y descuadraba la fila) y se usa uno propio colocado justo al lado del botón Añadir, sin tapar imagen ni precios. v3.36.12: rendimiento — los productos variables ya no cargan get_available_variations() en la búsqueda (era lo más lento); igual que en la tienda se muestran con "Seleccionar opciones" que lleva a la ficha, sin abrir las variaciones dentro de los resultados. v3.36.13: corrige que al añadir un producto desaparecía su foto (algunos side-carts animan "volar al carrito" tomando la imagen real y la dejan fuera de la tarjeta); ahora se guarda y se restaura la imagen tras añadir, tanto en las tarjetas de la página de resultados como en la miniatura del desplegable.
 */
 
 if ( ! defined('ABSPATH') ) exit;
@@ -1178,6 +1178,20 @@ $M  = '.crfs__modal[data-crfs-id="' . $id . '"]';
     if(!$item||!$item.length) return;
     var strip=function(){ $item.find('.added_to_cart').remove(); };
     strip(); setTimeout(strip,60);
+
+    // Proteger la miniatura ante animaciones "volar al carrito" que se llevan
+    // la <img> real del producto y dejan la fila sin foto.
+    var savedImg=$item.find('.crfs__thumb img').attr('src')||'';
+    if(savedImg){
+      var restoreImg=function(){
+        var $t=$item.find('.crfs__thumb'); if(!$t.length) return;
+        var $i=$t.find('img');
+        if(!$i.length){ ($t.find('a').length?$t.find('a'):$t).append('<img src="'+savedImg+'" alt="">'); }
+        else if(!$i.attr('src')){ $i.attr('src',savedImg); }
+      };
+      setTimeout(restoreImg,120); setTimeout(restoreImg,450); setTimeout(restoreImg,900);
+    }
+
     var $act=$item.find('.crfs__actions');
     if(!$act.length || $act.find('.crfs__view-cart-link').length) return;
     $('<a class="crfs__view-cart-link" href="#">Ver carrito</a>')
@@ -1484,11 +1498,25 @@ $M  = '.crfs__modal[data-crfs-id="' . $id . '"]';
     }
 
     function cardAdd($btn,postData,$card){
+      // Guardamos la imagen antes de añadir: algunos side-carts hacen una
+      // animación "volar al carrito" que toma la <img> real del producto y la
+      // deja fuera de la tarjeta, dejándola sin foto. La restauramos si se pierde.
+      var savedImg = ($card && $card.length) ? ($card.find('.crfs__cimg img').attr('src')||'') : '';
       $.post(AJAX_URL,postData,function(res){
         res=J(res); if(res.error) return;
         applyFragments(res); openSidecart(res,$btn);
         // WooCommerce agrega su enlace estándar “Ver carrito” junto al botón.
         // No añadimos un segundo botón para evitar que aparezca duplicado.
+        if(savedImg){
+          var restore=function(){
+            var $cimg=$card.find('.crfs__cimg');
+            if(!$cimg.length) return;
+            var $i=$cimg.find('img');
+            if(!$i.length){ $cimg.prepend('<img src="'+savedImg+'" alt="">'); }
+            else if(!$i.attr('src')){ $i.attr('src',savedImg); }
+          };
+          setTimeout(restore,120); setTimeout(restore,450); setTimeout(restore,900);
+        }
       });
     }
 
