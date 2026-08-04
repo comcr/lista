@@ -1,10 +1,10 @@
 <?php
 /*
-Plugin Name: CR – Buscador Rápido (v3.36.14)
+Plugin Name: CR – Buscador Rápido (v3.36.15)
 Description: Buscador rápido con 10 resultados. Añade simples/variables por AJAX (endpoint propio), devuelve fragments oficiales y refresca el mini-carrito/sidecart. Caja 1200px con margen superior en desktop (60px) y 3px en móvil, imágenes grandes, botones centrados, "Mostrar todo" centrado, productos simples en una sola línea, filas alternadas azul más oscuro desde el primer producto, precios de variaciones visibles (primera variación por defecto y se actualizan dinámicamente), inputs sin flechitas, y botón “Ver carrito” aparece solo después de añadir y abre el sidecart flotante. Muestra TODOS los precios escalonados (Mayor, Caja, Cajón, …) si existe WooCommerce Tiered Price Table. v3.10.21: parser de tiers tolerante a múltiples formatos de claves (quantity/qty/min_qty/quantity_min/from/…, price/amount/value/…) y fallback al padre cuando la variación no tiene tiers propios.
-Version: 3.36.14
+Version: 3.36.15
 Author: Cr
-Changelog: v3.14.0: al pulsar Enter los resultados se muestran en un popup/modal sobre la misma página en lugar de redirigir. v3.15.0: el popup ahora es una rejilla de tarjetas tipo catálogo (imagen con badge "Cód:", pastillas Mayor/Caja/Cajón clicables que fijan la cantidad, stepper y botón Añadir / Seleccionar opción). Se envían SKU y tramos estructurados en la respuesta AJAX. v3.16.0: botón "Cargar más resultados" en el popup (paginación de 12 en 12, hasta 48 resultados) y el botón "Ver carrito" cierra el popup y abre el carrito flotante (sidecart). v3.36.0: corrige cantidades por grupo; un producto con step 10 comienza en 10 y avanza 10, 20, 30, con normalización también al añadir al carrito. v3.36.1: el selector de variaciones muestra únicamente el nombre de la variación, sin incluir el precio dentro de cada opción. v3.36.2: al pulsar Enter se abre la página normal de resultados de productos y ya no el popup. v3.36.3: elimina del selector las variaciones sin nombre o con atributos vacíos, mostrando solamente opciones escritas. v3.36.4: Enter abre una página propia de resultados del plugin, conserva el término buscado y muestra únicamente los productos encontrados con las mismas tarjetas de compra, evitando que el tema cargue todos los productos de la tienda. v3.36.5: oculta completamente la barra de búsqueda dentro de la página propia de resultados. v3.36.6: elimina el segundo botón duplicado “Ver carrito” en las tarjetas y centra el enlace superior que añade WooCommerce. v3.36.7: centra vertical y horizontalmente el texto del botón Añadir al carrito. v3.36.8: corrige que al añadir un producto el desplegable de resultados se movía a la izquierda y quedaba desarmado: la caja se reancla al redimensionar/desplazar y tras refrescar fragments, y el posicionamiento usa clientWidth para no provocar scroll horizontal. v3.36.9: intento previo que ocultaba el enlace "Ver carrito" del desplegable. v3.36.10: en lugar de ocultarlo, el enlace "Ver carrito" del desplegable se mantiene visible pero se fuerza al flujo normal (position:static, sin float) y se coloca centrado debajo del botón Añadir, para que no tape la foto ni los precios. v3.36.11: se oculta el enlace "Ver carrito" que inyecta WooCommerce/el tema (caía descolocado y descuadraba la fila) y se usa uno propio colocado justo al lado del botón Añadir, sin tapar imagen ni precios. v3.36.12: rendimiento — los productos variables ya no cargan get_available_variations() en la búsqueda (era lo más lento); igual que en la tienda se muestran con "Seleccionar opciones" que lleva a la ficha, sin abrir las variaciones dentro de los resultados. v3.36.13: corrige que al añadir un producto desaparecía su foto (algunos side-carts animan "volar al carrito" tomando la imagen real y la dejan fuera de la tarjeta); ahora se guarda y se restaura la imagen tras añadir, tanto en las tarjetas de la página de resultados como en la miniatura del desplegable. v3.36.14: los productos variables se muestran igual que en el catálogo de la tienda — imagen, nombre, precio en rango y botón "Seleccionar opciones" hacia la ficha, sin las pastillas de tramos (que solo se muestran en productos simples).
+Changelog: v3.14.0: al pulsar Enter los resultados se muestran en un popup/modal sobre la misma página en lugar de redirigir. v3.15.0: el popup ahora es una rejilla de tarjetas tipo catálogo (imagen con badge "Cód:", pastillas Mayor/Caja/Cajón clicables que fijan la cantidad, stepper y botón Añadir / Seleccionar opción). Se envían SKU y tramos estructurados en la respuesta AJAX. v3.16.0: botón "Cargar más resultados" en el popup (paginación de 12 en 12, hasta 48 resultados) y el botón "Ver carrito" cierra el popup y abre el carrito flotante (sidecart). v3.36.0: corrige cantidades por grupo; un producto con step 10 comienza en 10 y avanza 10, 20, 30, con normalización también al añadir al carrito. v3.36.1: el selector de variaciones muestra únicamente el nombre de la variación, sin incluir el precio dentro de cada opción. v3.36.2: al pulsar Enter se abre la página normal de resultados de productos y ya no el popup. v3.36.3: elimina del selector las variaciones sin nombre o con atributos vacíos, mostrando solamente opciones escritas. v3.36.4: Enter abre una página propia de resultados del plugin, conserva el término buscado y muestra únicamente los productos encontrados con las mismas tarjetas de compra, evitando que el tema cargue todos los productos de la tienda. v3.36.5: oculta completamente la barra de búsqueda dentro de la página propia de resultados. v3.36.6: elimina el segundo botón duplicado “Ver carrito” en las tarjetas y centra el enlace superior que añade WooCommerce. v3.36.7: centra vertical y horizontalmente el texto del botón Añadir al carrito. v3.36.8: corrige que al añadir un producto el desplegable de resultados se movía a la izquierda y quedaba desarmado: la caja se reancla al redimensionar/desplazar y tras refrescar fragments, y el posicionamiento usa clientWidth para no provocar scroll horizontal. v3.36.9: intento previo que ocultaba el enlace "Ver carrito" del desplegable. v3.36.10: en lugar de ocultarlo, el enlace "Ver carrito" del desplegable se mantiene visible pero se fuerza al flujo normal (position:static, sin float) y se coloca centrado debajo del botón Añadir, para que no tape la foto ni los precios. v3.36.11: se oculta el enlace "Ver carrito" que inyecta WooCommerce/el tema (caía descolocado y descuadraba la fila) y se usa uno propio colocado justo al lado del botón Añadir, sin tapar imagen ni precios. v3.36.12: rendimiento — los productos variables ya no cargan get_available_variations() en la búsqueda (era lo más lento); igual que en la tienda se muestran con "Seleccionar opciones" que lleva a la ficha, sin abrir las variaciones dentro de los resultados. v3.36.13: corrige que al añadir un producto desaparecía su foto (algunos side-carts animan "volar al carrito" tomando la imagen real y la dejan fuera de la tarjeta); ahora se guarda y se restaura la imagen tras añadir, tanto en las tarjetas de la página de resultados como en la miniatura del desplegable. v3.36.14: los productos variables se muestran igual que en el catálogo de la tienda — imagen, nombre, precio en rango y botón "Seleccionar opciones" hacia la ficha, sin las pastillas de tramos (que solo se muestran en productos simples). v3.36.15: "Seleccionar opción" ya NO lleva a la ficha; abre las opciones (colores/variaciones + cantidad + Añadir) dentro del propio resultado, igual que en la tienda. Las variaciones se cargan bajo demanda al pulsar (nuevo endpoint AJAX crfs_variations), por lo que el listado sigue cargando rápido. El botón Añadir queda deshabilitado hasta elegir una opción. Los variables vuelven a mostrar sus tramos.
 */
 
 if ( ! defined('ABSPATH') ) exit;
@@ -21,6 +21,8 @@ final class CR_Fast_Search_Final {
         add_action('wp_ajax_nopriv_cr_fast_search', [$this,'ajax_search']);
         add_action('wp_ajax_crfs_add_to_cart',        [$this,'ajax_add_to_cart']);
         add_action('wp_ajax_nopriv_crfs_add_to_cart', [$this,'ajax_add_to_cart']);
+        add_action('wp_ajax_crfs_variations',        [$this,'ajax_variations']);
+        add_action('wp_ajax_nopriv_crfs_variations', [$this,'ajax_variations']);
         add_action('wp_enqueue_scripts', [$this,'enqueue']);
         add_action('wp_footer',          [$this,'footer_js'], 100);
         add_action('pre_get_posts',     [$this,'maybe_correct_main_search']);
@@ -197,6 +199,8 @@ $M  = '.crfs__modal[data-crfs-id="' . $id . '"]';
 <?php echo $M ?> .crfs__cqty::-webkit-outer-spin-button,<?php echo $M ?> .crfs__cqty::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 <?php echo $M ?> .crfs__cadd{width:100%;height:38px;border:0;background:#0e3578;color:#fff;font-weight:700;font-size:12.5px;border-radius:8px;cursor:pointer;text-align:center;line-height:1.2;text-decoration:none;display:flex;align-items:center;justify-content:center;padding:0}
 <?php echo $M ?> .crfs__cadd:hover{background:#0a285c}
+<?php echo $M ?> .crfs__cadd[disabled]{opacity:.5;cursor:not-allowed}
+<?php echo $M ?> .crfs__swhint{text-align:center;color:#0e3578;font-weight:600;font-size:12.5px;margin:2px 0 4px}
 <?php echo $M ?> .crfs__copts,
 <?php echo $M ?> .crfs__crvcopts{width:100%;height:38px;border:0;background:#0e3578;color:#fff;font-weight:700;font-size:12.5px;border-radius:8px;cursor:pointer}
 <?php echo $M ?> .crfs__copts:hover,
@@ -1070,6 +1074,63 @@ $M  = '.crfs__modal[data-crfs-id="' . $id . '"]';
         wp_send_json(['items'=>$items]);
     }
 
+    /* ===================== Variaciones bajo demanda ===================== */
+    /**
+     * Construye los datos de las variaciones de un producto variable. Se usa
+     * SOLO cuando el usuario pulsa "Seleccionar opción" (carga bajo demanda),
+     * para que el listado de resultados siga siendo rápido.
+     */
+    private function crfs_build_variations_data( $p ){
+        if ( ! $p || ! $p->is_type('variable') ) return array();
+        $vars = array();
+        foreach($p->get_available_variations() as $v){
+            if ( empty($v['variation_id']) ) continue;
+            if ( empty($v['is_in_stock']) || empty($v['is_purchasable']) ) continue;
+
+            $attrs = array();
+            foreach(($v['attributes'] ?? array()) as $k=>$val){
+                $attrs[$k]=$val;
+                if(strpos($k,'attribute_pa_')===0){$attrs['attribute_'.substr($k,12)]=$val;}
+                elseif(strpos($k,'attribute_')===0){$attrs['attribute_pa_'.substr($k,10)]=$val;}
+            }
+
+            $v_prod  = wc_get_product( $v['variation_id'] );
+            $qargs_v = $this->crfs_quantity_args_for_product( $v_prod );
+            $tiers_v = $this->crfs_build_tiers_lines( $v_prod );
+            if ( $tiers_v === '' ) { $tiers_v = $this->crfs_build_tiers_lines( $p ); }
+            $tiers_v_data = $this->crfs_build_tiers_data( $v_prod );
+            if ( empty($tiers_v_data) ) { $tiers_v_data = $this->crfs_build_tiers_data( $p ); }
+
+            $variation_label = $this->crfs_variation_label( $v['attributes'] ?? array() );
+            if ( $variation_label === '' ) continue;
+
+            $vars[] = array(
+                'id'    => $v['variation_id'],
+                'name'  => $variation_label,
+                'price' => $v['price_html'] ?: $p->get_price_html(),
+                'image' => !empty($v['image']['src']) ? $v['image']['src'] : wc_placeholder_img_src(),
+                'swatch'=> $this->crfs_variation_swatch( $v['attributes'] ?? array() ),
+                'attrs' => $attrs,
+                'qty_args' => array(
+                    'min'  => $qargs_v['min_value'],
+                    'max'  => $qargs_v['max_value'],
+                    'step' => $qargs_v['step'],
+                ),
+                'tiers' => $tiers_v,
+                'tiers_data' => $tiers_v_data,
+            );
+        }
+        return $vars;
+    }
+
+    public function ajax_variations(){
+        if ( ! class_exists('WooCommerce') ) wp_send_json(['variations'=>[]]);
+        $pid = isset($_POST['product_id']) ? absint($_POST['product_id']) : 0;
+        $p   = $pid ? wc_get_product($pid) : null;
+        if ( ! $p || ! $p->is_type('variable') ) wp_send_json(['variations'=>[]]);
+        wp_send_json(['variations'=>$this->crfs_build_variations_data($p)]);
+    }
+
     /* ===================== AJAX add to cart ===================== */
     public function ajax_add_to_cart(){
         if ( ! class_exists('WooCommerce') ) wp_send_json(['error'=>true,'msg'=>'WooCommerce no disponible']);
@@ -1237,10 +1298,7 @@ $M  = '.crfs__modal[data-crfs-id="' . $id . '"]';
       items.slice(0,10).forEach(function(it){
         var actions='', initialPrice=it.price||'';
 
-        // Como en la tienda: los tramos (Mayor/Caja/Cajón) solo se muestran en
-        // productos simples. Los variables enseñan precio (rango) y llevan a la
-        // ficha con "Seleccionar opciones".
-        var tierLines = (it.type!=='variable' && it.tiers) ? it.tiers : '';
+        var tierLines = it.tiers ? it.tiers : '';
 
         if(it.type==='simple'&&it.can_add){
           actions='<div class="crfs__qty">'+
@@ -1258,9 +1316,10 @@ $M  = '.crfs__modal[data-crfs-id="' . $id . '"]';
                   '</div>'+
                   '<button type="button" class="crfs__btn crfs__add-simple" data-id="'+it.id+'">Añadir</button>';
         } else if(it.type==='variable'){
-          // Igual que en la tienda: no cargamos las variaciones aquí. Mostramos
-          // "Seleccionar opciones" que lleva a la ficha del producto.
-          actions='<a class="crfs__btn crfs__select-opts" href="'+it.url+'">Seleccionar opciones</a>';
+          // Como en la tienda: "Seleccionar opciones" no va a la ficha; abre las
+          // opciones aquí mismo. Las variaciones se cargan bajo demanda al pulsar.
+          actions='<button type="button" class="crfs__btn crfs__load-opts" data-id="'+it.id+'" data-url="'+it.url+'">Seleccionar opciones</button>'+
+                  '<div class="crfs__var-box" style="display:none;gap:6px;align-items:center;"></div>';
         } else {
           actions='<a class="crfs__btn crfs__btn--ghost" href="'+it.url+'">Ver</a>';
         }
@@ -1405,6 +1464,51 @@ $M  = '.crfs__modal[data-crfs-id="' . $id . '"]';
       return rows;
     }
 
+    // Inyecta las opciones (swatches + cantidad + Añadir) dentro de la tarjeta
+    // del popup una vez cargadas las variaciones bajo demanda. Como en la tienda,
+    // el botón Añadir queda deshabilitado hasta elegir una opción.
+    function buildCardOptions($card, parentId, vars){
+      var seen={}, list=(vars||[]).filter(function(v){
+        var k=(v.name||'').trim().toLowerCase(); if(!k||seen[k]) return false; seen[k]=1; return true;
+      });
+      if(!list.length) return false;
+
+      var vmap={}, anyColor=false;
+      vars.forEach(function(v){
+        if(v.swatch) anyColor=true;
+        vmap[v.id]={price:v.price||'', tiers:v.tiers_data||[],
+                    min:(v.qty_args&&v.qty_args.min)||1, step:(v.qty_args&&v.qty_args.step)||1, max:(v.qty_args&&v.qty_args.max)||0,
+                    image:v.image||'', attrs:v.attrs||{}};
+      });
+      $card.attr('data-crfs-vars', encodeURIComponent(JSON.stringify(vmap)));
+
+      var swatches=list.map(function(v){
+        var title=(v.name||'').replace(/"/g,'&quot;');
+        if(v.swatch){ return '<span class="crfs__sw" data-id="'+v.id+'" title="'+title+'" style="background:'+v.swatch+'"></span>'; }
+        return '<span class="crfs__sw crfs__sw--text" data-id="'+v.id+'" title="'+title+'">'+(v.name||'')+'</span>';
+      }).join('');
+
+      var v0=list[0], v0min=(v0.qty_args&&v0.qty_args.min)||1, v0step=(v0.qty_args&&v0.qty_args.step)||1, v0max=(v0.qty_args&&v0.qty_args.max)||0;
+      var html='<div class="crfs__swhint">'+(anyColor?'Elige un color':'Elige una opción')+'</div>'+
+               '<div class="crfs__swwrap">'+swatches+'</div>'+
+               stepperHtml(v0min,v0step,v0max)+
+               '<button type="button" class="crfs__cadd crfs__cadd-sw" data-parent="'+parentId+'" disabled>Añadir</button>';
+      $card.find('.crfs__cbuy').html(html);
+      return true;
+    }
+
+    // "Seleccionar opción" (popup): carga variaciones bajo demanda y abre las
+    // opciones dentro de la tarjeta. Si no hay opciones válidas, va a la ficha.
+    $modal.on('click','.crfs__cload-opts',function(){
+      var $btn=$(this), $card=$btn.closest('.crfs__card'), pid=$btn.data('id');
+      if($btn.prop('disabled')) return;
+      $btn.prop('disabled',true).text('Cargando…');
+      $.post(AJAX_URL,{action:'crfs_variations',product_id:pid},function(res){
+        res=J(res); var vars=(res&&res.variations)||[];
+        if(!vars.length || !buildCardOptions($card,pid,vars)){ window.location.assign($btn.data('url')); }
+      }).fail(function(){ window.location.assign($btn.data('url')); });
+    });
+
     var CARDS_PER_PAGE = 20;
     var VISIBLE_ROWS   = 4;   // filas visibles antes de hacer scroll
 
@@ -1424,10 +1528,11 @@ $M  = '.crfs__modal[data-crfs-id="' . $id . '"]';
           buy = '<a class="crfs__cadd" href="'+it.url+'">Ver</a>';
         }
       } else if(it.type==='variable'){
-        // Igual que en la tienda: no cargamos variaciones ni mostramos tramos.
-        // Solo el precio (rango) y "Seleccionar opciones" que lleva a la ficha.
-        tiersHtml = '<div class="crfs__cvarprice">'+(it.price||'')+'</div>';
-        buy = '<a class="crfs__cadd" href="'+it.url+'">Seleccionar opciones</a>';
+        // Como en la tienda: muestra los tramos y un botón "Seleccionar opción"
+        // que abre las opciones (colores + cantidad + Añadir) aquí mismo. Las
+        // variaciones se cargan bajo demanda al pulsar (listado rápido).
+        tiersHtml = tierRows(minQ, it.price, it.tiers_data);
+        buy = '<button type="button" class="crfs__cadd crfs__cload-opts" data-id="'+it.id+'" data-url="'+it.url+'">Seleccionar opción</button>';
       } else {
         buy = '<a class="crfs__cadd" href="'+it.url+'">Ver</a>';
       }
@@ -1578,6 +1683,40 @@ $M  = '.crfs__modal[data-crfs-id="' . $id . '"]';
     // Mostrar opciones de variaciones (dropdown)
     $list.on('click','.crfs__show-opts',function(){ $(this).hide().siblings('.crfs__var-box').css('display','flex'); });
 
+    // "Seleccionar opciones" (dropdown): carga las variaciones bajo demanda y
+    // abre el selector aquí mismo (no va a la ficha). Así el listado carga rápido.
+    $list.on('click','.crfs__load-opts',function(){
+      var $btn=$(this), $item=$btn.closest('.crfs__item'), pid=$btn.data('id');
+      if($btn.prop('disabled')) return;
+      $btn.prop('disabled',true).text('Cargando…');
+      $.post(AJAX_URL,{action:'crfs_variations',product_id:pid},function(res){
+        res=J(res); var vars=(res&&res.variations)||[];
+        var visible=vars.filter(function(v){ return v && String(v.name||'').trim()!==''; });
+        if(!visible.length){ window.location.assign($btn.data('url')); return; }
+        var opts=visible.map(function(v,idx){
+          var label=crfsEscHtml(String(v.name||'').trim());
+          return '<option value="'+v.id+'" '+(idx===0?'selected':'')+
+                 ' data-image="'+(v.image||'')+'"'+
+                 ' data-attrs="'+encodeURIComponent(JSON.stringify(v.attrs||{}))+'"'+
+                 ' data-price="'+encodeURIComponent(v.price||'')+'"'+
+                 ' data-tiers="'+encodeURIComponent(v.tiers||'')+'"'+
+                 ' data-min="'+((v.qty_args&&v.qty_args.min)||1)+'"'+
+                 ' data-step="'+((v.qty_args&&v.qty_args.step)||1)+'"'+
+                 ((v.qty_args&&v.qty_args.max)?(' data-max="'+v.qty_args.max+'"'):'')+
+                 '>'+label+'</option>';
+        }).join('');
+        var f=visible[0], fmin=(f.qty_args&&f.qty_args.min)||1, fstep=(f.qty_args&&f.qty_args.step)||1, fmax=(f.qty_args&&f.qty_args.max)||0;
+        var box='<select class="crfs__select crfs__variations">'+opts+'</select>'+
+                '<div class="crfs__qty"><button class="crfs__qty-btn crfs__minus" type="button">−</button>'+
+                '<input class="crfs__qty-input" type="number" value="'+fmin+'" min="'+fmin+'" step="'+fstep+'"'+(fmax?(' max="'+fmax+'"'):'')+' data-min="'+fmin+'" data-step="'+fstep+'"'+(fmax?(' data-max="'+fmax+'"'):'')+'/>'+
+                '<button class="crfs__qty-btn crfs__plus" type="button">+</button></div>'+
+                '<button type="button" class="crfs__btn crfs__add-variable" data-parent="'+pid+'">Añadir</button>';
+        var $box=$item.find('.crfs__var-box').html(box).css('display','flex');
+        $btn.remove();
+        $box.find('.crfs__variations').trigger('change'); // fija precio/tramos/cantidad de la 1ª
+      }).fail(function(){ window.location.assign($btn.data('url')); });
+    });
+
     // Cambio de variación (dropdown)
     $list.on('change','.crfs__variations',function(){
       var $item=$(this).closest('.crfs__item');
@@ -1669,6 +1808,8 @@ $M  = '.crfs__modal[data-crfs-id="' . $id . '"]';
       var map={}; try{ map=JSON.parse(decodeURIComponent($card.attr('data-crfs-vars')||'%7B%7D')); }catch(e){ map={}; }
       var info=map[$(this).data('id')];
       if(!info) return;
+      // Al elegir una opción se habilita el botón Añadir (como en la tienda).
+      $card.find('.crfs__cadd-sw').prop('disabled',false);
       $card.find('.crfs__ctiers').html(tierRows(info.min||1, info.price, info.tiers));
       if(info.image){ $card.find('.crfs__cimg img').attr('src',info.image); }
       var min=info.min||1, step=info.step||1, max=info.max||0;
