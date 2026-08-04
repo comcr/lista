@@ -1,10 +1,10 @@
 <?php
 /*
-Plugin Name: CR – Buscador Rápido (v3.36.11)
+Plugin Name: CR – Buscador Rápido (v3.36.12)
 Description: Buscador rápido con 10 resultados. Añade simples/variables por AJAX (endpoint propio), devuelve fragments oficiales y refresca el mini-carrito/sidecart. Caja 1200px con margen superior en desktop (60px) y 3px en móvil, imágenes grandes, botones centrados, "Mostrar todo" centrado, productos simples en una sola línea, filas alternadas azul más oscuro desde el primer producto, precios de variaciones visibles (primera variación por defecto y se actualizan dinámicamente), inputs sin flechitas, y botón “Ver carrito” aparece solo después de añadir y abre el sidecart flotante. Muestra TODOS los precios escalonados (Mayor, Caja, Cajón, …) si existe WooCommerce Tiered Price Table. v3.10.21: parser de tiers tolerante a múltiples formatos de claves (quantity/qty/min_qty/quantity_min/from/…, price/amount/value/…) y fallback al padre cuando la variación no tiene tiers propios.
-Version: 3.36.11
+Version: 3.36.12
 Author: Cr
-Changelog: v3.14.0: al pulsar Enter los resultados se muestran en un popup/modal sobre la misma página en lugar de redirigir. v3.15.0: el popup ahora es una rejilla de tarjetas tipo catálogo (imagen con badge "Cód:", pastillas Mayor/Caja/Cajón clicables que fijan la cantidad, stepper y botón Añadir / Seleccionar opción). Se envían SKU y tramos estructurados en la respuesta AJAX. v3.16.0: botón "Cargar más resultados" en el popup (paginación de 12 en 12, hasta 48 resultados) y el botón "Ver carrito" cierra el popup y abre el carrito flotante (sidecart). v3.36.0: corrige cantidades por grupo; un producto con step 10 comienza en 10 y avanza 10, 20, 30, con normalización también al añadir al carrito. v3.36.1: el selector de variaciones muestra únicamente el nombre de la variación, sin incluir el precio dentro de cada opción. v3.36.2: al pulsar Enter se abre la página normal de resultados de productos y ya no el popup. v3.36.3: elimina del selector las variaciones sin nombre o con atributos vacíos, mostrando solamente opciones escritas. v3.36.4: Enter abre una página propia de resultados del plugin, conserva el término buscado y muestra únicamente los productos encontrados con las mismas tarjetas de compra, evitando que el tema cargue todos los productos de la tienda. v3.36.5: oculta completamente la barra de búsqueda dentro de la página propia de resultados. v3.36.6: elimina el segundo botón duplicado “Ver carrito” en las tarjetas y centra el enlace superior que añade WooCommerce. v3.36.7: centra vertical y horizontalmente el texto del botón Añadir al carrito. v3.36.8: corrige que al añadir un producto el desplegable de resultados se movía a la izquierda y quedaba desarmado: la caja se reancla al redimensionar/desplazar y tras refrescar fragments, y el posicionamiento usa clientWidth para no provocar scroll horizontal. v3.36.9: intento previo que ocultaba el enlace "Ver carrito" del desplegable. v3.36.10: en lugar de ocultarlo, el enlace "Ver carrito" del desplegable se mantiene visible pero se fuerza al flujo normal (position:static, sin float) y se coloca centrado debajo del botón Añadir, para que no tape la foto ni los precios. v3.36.11: se oculta el enlace "Ver carrito" que inyecta WooCommerce/el tema (caía descolocado y descuadraba la fila) y se usa uno propio colocado justo al lado del botón Añadir, sin tapar imagen ni precios.
+Changelog: v3.14.0: al pulsar Enter los resultados se muestran en un popup/modal sobre la misma página en lugar de redirigir. v3.15.0: el popup ahora es una rejilla de tarjetas tipo catálogo (imagen con badge "Cód:", pastillas Mayor/Caja/Cajón clicables que fijan la cantidad, stepper y botón Añadir / Seleccionar opción). Se envían SKU y tramos estructurados en la respuesta AJAX. v3.16.0: botón "Cargar más resultados" en el popup (paginación de 12 en 12, hasta 48 resultados) y el botón "Ver carrito" cierra el popup y abre el carrito flotante (sidecart). v3.36.0: corrige cantidades por grupo; un producto con step 10 comienza en 10 y avanza 10, 20, 30, con normalización también al añadir al carrito. v3.36.1: el selector de variaciones muestra únicamente el nombre de la variación, sin incluir el precio dentro de cada opción. v3.36.2: al pulsar Enter se abre la página normal de resultados de productos y ya no el popup. v3.36.3: elimina del selector las variaciones sin nombre o con atributos vacíos, mostrando solamente opciones escritas. v3.36.4: Enter abre una página propia de resultados del plugin, conserva el término buscado y muestra únicamente los productos encontrados con las mismas tarjetas de compra, evitando que el tema cargue todos los productos de la tienda. v3.36.5: oculta completamente la barra de búsqueda dentro de la página propia de resultados. v3.36.6: elimina el segundo botón duplicado “Ver carrito” en las tarjetas y centra el enlace superior que añade WooCommerce. v3.36.7: centra vertical y horizontalmente el texto del botón Añadir al carrito. v3.36.8: corrige que al añadir un producto el desplegable de resultados se movía a la izquierda y quedaba desarmado: la caja se reancla al redimensionar/desplazar y tras refrescar fragments, y el posicionamiento usa clientWidth para no provocar scroll horizontal. v3.36.9: intento previo que ocultaba el enlace "Ver carrito" del desplegable. v3.36.10: en lugar de ocultarlo, el enlace "Ver carrito" del desplegable se mantiene visible pero se fuerza al flujo normal (position:static, sin float) y se coloca centrado debajo del botón Añadir, para que no tape la foto ni los precios. v3.36.11: se oculta el enlace "Ver carrito" que inyecta WooCommerce/el tema (caía descolocado y descuadraba la fila) y se usa uno propio colocado justo al lado del botón Añadir, sin tapar imagen ni precios. v3.36.12: rendimiento — los productos variables ya no cargan get_available_variations() en la búsqueda (era lo más lento); igual que en la tienda se muestran con "Seleccionar opciones" que lleva a la ficha, sin abrir las variaciones dentro de los resultados.
 */
 
 if ( ! defined('ABSPATH') ) exit;
@@ -1055,52 +1055,13 @@ $M  = '.crfs__modal[data-crfs-id="' . $id . '"]';
                 $base['tiers'] = $this->crfs_build_tiers_lines( $p );
                 $items[] = array_merge($base, ['type'=>'simple','can_add'=>$p->is_purchasable() && $p->is_in_stock()]);
             } elseif ( $p->is_type('variable') ){
-                $vars = [];
-                foreach($p->get_available_variations() as $v){
-                    if ( empty($v['variation_id']) ) continue;
-                    if ( empty($v['is_in_stock']) || empty($v['is_purchasable']) ) continue;
-
-                    $attrs = [];
-                    foreach(($v['attributes'] ?? []) as $k=>$val){
-                        $attrs[$k]=$val;
-                        if(strpos($k,'attribute_pa_')===0){$attrs['attribute_'.substr($k,12)]=$val;}
-                        elseif(strpos($k,'attribute_')===0){$attrs['attribute_pa_'.substr($k,10)]=$val;}
-                    }
-
-                    $v_prod  = wc_get_product( $v['variation_id'] );
-                    $qargs_v = $this->crfs_quantity_args_for_product( $v_prod );
-                    $tiers_v = $this->crfs_build_tiers_lines( $v_prod );
-                    // Si la variación no tiene tiers propios, usamos los del padre
-                    if ( $tiers_v === '' ) {
-                        $tiers_v = $this->crfs_build_tiers_lines( $p );
-                    }
-                    $tiers_v_data = $this->crfs_build_tiers_data( $v_prod );
-                    if ( empty($tiers_v_data) ) {
-                        $tiers_v_data = $this->crfs_build_tiers_data( $p );
-                    }
-
-                    $variation_label = $this->crfs_variation_label( $v['attributes'] ?? array() );
-                    if ( $variation_label === '' ) continue;
-
-                    $vars[] = [
-                        'id'    => $v['variation_id'],
-                        'name'  => $variation_label, // sólo atributos con texto visible
-                        'price' => $v['price_html'] ?: $p->get_price_html(), // precio HTML
-                        'image' => !empty($v['image']['src']) ? $v['image']['src'] : wc_placeholder_img_src(),
-                        'swatch'=> $this->crfs_variation_swatch( $v['attributes'] ?? array() ),
-                        'attrs' => $attrs,
-                        'qty_args' => [
-                            'min'  => $qargs_v['min_value'],
-                            'max'  => $qargs_v['max_value'],
-                            'step' => $qargs_v['step'],
-                        ],
-                        'tiers' => $tiers_v,
-                        'tiers_data' => $tiers_v_data,
-                    ];
-                }
-
-                $base['tiers'] = isset($vars[0]['tiers']) ? $vars[0]['tiers'] : $this->crfs_build_tiers_lines($p);
-                $items[] = array_merge($base, ['type'=>'variable','variations'=>$vars]);
+                // Rendimiento: NO cargamos get_available_variations() (carga el objeto
+                // completo de cada variación, imágenes, tramos y swatches → lento con
+                // muchas variaciones). Igual que en la tienda, el producto variable se
+                // muestra con "Seleccionar opciones" que lleva a la ficha; las
+                // variaciones no vienen abiertas dentro de los resultados de búsqueda.
+                $base['tiers'] = $this->crfs_build_tiers_lines( $p );
+                $items[] = array_merge($base, ['type'=>'variable','can_add'=>false]);
             }
         }
         wp_send_json(['items'=>$items]);
@@ -1281,57 +1242,10 @@ $M  = '.crfs__modal[data-crfs-id="' . $id . '"]';
                     '<button class="crfs__qty-btn crfs__plus" type="button">+</button>'+
                   '</div>'+
                   '<button type="button" class="crfs__btn crfs__add-simple" data-id="'+it.id+'">Añadir</button>';
-        } else if(it.type==='variable'&&(it.variations||[]).length){
-
-          // Segunda protección en el navegador: no crear <option> vacíos aunque
-          // una respuesta antigua haya quedado almacenada en caché.
-          var visibleVariations=(it.variations||[]).filter(function(v){
-            return v && String(v.name||'').trim()!=='';
-          });
-          if(!visibleVariations.length){
-            actions='<a class="crfs__btn crfs__btn--ghost" href="'+it.url+'">Ver</a>';
-          } else {
-          var opts=visibleVariations.map(function(v,idx){
-            // En el selector se muestra sólo la variación. El precio se conserva
-            // en data-price para actualizar el bloque de precio al seleccionarla.
-            var label = crfsEscHtml(String(v.name||'').trim());
-
-            return '<option value="'+v.id+'" '+(idx===0?'selected':'')+
-                   ' data-image="'+(v.image||'')+'" '+
-                   ' data-attrs="'+encodeURIComponent(JSON.stringify(v.attrs||{}))+'" '+
-                   ' data-price="'+encodeURIComponent(v.price||'')+'" '+
-                   ' data-tiers="'+encodeURIComponent(v.tiers||'')+'" '+
-                   ' data-min="'+( (v.qty_args && v.qty_args.min) || 1 )+'" '+
-                   ' data-step="'+( (v.qty_args && v.qty_args.step) || 1 )+'" '+
-                   ( (v.qty_args && v.qty_args.max) ? (' data-max="'+v.qty_args.max+'" ') : '' ) +
-                   '>'+label+'</option>';
-          }).join('');
-
-          var firstMin = (visibleVariations[0] && visibleVariations[0].qty_args && visibleVariations[0].qty_args.min) || 1;
-          var firstStep= (visibleVariations[0] && visibleVariations[0].qty_args && visibleVariations[0].qty_args.step) || 1;
-          var firstMax = (visibleVariations[0] && visibleVariations[0].qty_args && visibleVariations[0].qty_args.max) || 0;
-
-          initialPrice = visibleVariations[0] ? (visibleVariations[0].price||'') : it.price;
-
-          actions='<button type="button" class="crfs__btn crfs__show-opts">Seleccionar opciones</button>'+
-                  '<div class="crfs__var-box" style="display:none;gap:6px;align-items:center;">'+
-                    '<select class="crfs__select crfs__variations">'+opts+'</select>'+
-                    '<div class="crfs__qty">'+
-                      '<button class="crfs__qty-btn crfs__minus" type="button">−</button>'+
-                      '<input class="crfs__qty-input" type="number" '+
-                        ' value="'+firstMin+'" '+
-                        ' min="'+firstMin+'" '+
-                        ' step="'+firstStep+'" '+
-                        ( firstMax ? (' max="'+firstMax+'" ') : '' ) +
-                        ' data-min="'+firstMin+'" '+
-                        ' data-step="'+firstStep+'" '+
-                        ( firstMax ? (' data-max="'+firstMax+'" ') : '' ) +
-                      '/>'+
-                      '<button class="crfs__qty-btn crfs__plus" type="button">+</button>'+
-                    '</div>'+
-                    '<button type="button" class="crfs__btn crfs__add-variable" data-parent="'+it.id+'">Añadir</button>'+
-                  '</div>';
-          }
+        } else if(it.type==='variable'){
+          // Igual que en la tienda: no cargamos las variaciones aquí. Mostramos
+          // "Seleccionar opciones" que lleva a la ficha del producto.
+          actions='<a class="crfs__btn crfs__select-opts" href="'+it.url+'">Seleccionar opciones</a>';
         } else {
           actions='<a class="crfs__btn crfs__btn--ghost" href="'+it.url+'">Ver</a>';
         }
@@ -1494,44 +1408,11 @@ $M  = '.crfs__modal[data-crfs-id="' . $id . '"]';
         } else {
           buy = '<a class="crfs__cadd" href="'+it.url+'">Ver</a>';
         }
-      } else if(it.type==='variable' && (it.variations||[]).length){
-        var v0=it.variations[0];
-        var v0min=(v0.qty_args&&v0.qty_args.min)||1;
-        var v0step=(v0.qty_args&&v0.qty_args.step)||1;
-        var v0max=(v0.qty_args&&v0.qty_args.max)||0;
-        tiersHtml = tierRows(v0min, v0.price, v0.tiers_data);
-
-        // Mapa variación→datos (precio, tramos, min/step/max, imagen, atributos) para la tarjeta.
-        var vmap={};
-        it.variations.forEach(function(v){
-          vmap[v.id]={price:v.price||'', tiers:v.tiers_data||[],
-                      min:(v.qty_args&&v.qty_args.min)||1, step:(v.qty_args&&v.qty_args.step)||1, max:(v.qty_args&&v.qty_args.max)||0,
-                      image:v.image||'', attrs:v.attrs||{}};
-        });
-        var vmapAttr=encodeURIComponent(JSON.stringify(vmap));
-
-        // Swatches de color (uno por variación). Si no hay color, chip de texto.
-        var _vseen={}; var _vlist=it.variations.filter(function(v){ var key=(v.name||'').trim().toLowerCase(); if(!key||_vseen[key])return false; _vseen[key]=1; return true; }); var swatches=_vlist.map(function(v,idx){
-          var sel=idx===0?' selected':'';
-          var title=(v.name||'').replace(/"/g,'&quot;');
-          if(v.swatch){
-            return '<span class="crfs__sw'+sel+'" data-id="'+v.id+'" title="'+title+'" style="background:'+v.swatch+'"></span>';
-          }
-          return '<span class="crfs__sw crfs__sw--text'+sel+'" data-id="'+v.id+'" title="'+title+'">'+(v.name||'')+'</span>';
-        }).join('');
-
-        var buyInner = '<div class="crfs__swwrap">'+swatches+'</div>'+
-                       stepperHtml(v0min,v0step,v0max)+
-                       '<button type="button" class="crfs__cadd crfs__cadd-sw" data-parent="'+it.id+'">Añadir</button>';
-
-        return '<article class="crfs__card" data-crfs-vars="'+vmapAttr+'">'+
-                 '<a class="crfs__cimg" href="'+it.url+'"><img src="'+it.thumb+'" alt="'+it.name+'">'+code+'</a>'+
-                 '<div class="crfs__cbody">'+
-                   '<a class="crfs__cnm" href="'+it.url+'">'+it.name+'</a>'+
-                   '<div class="crfs__ctiers">'+tiersHtml+'</div>'+
-                   '<div class="crfs__cbuy">'+buyInner+'</div>'+
-                 '</div>'+
-               '</article>';
+      } else if(it.type==='variable'){
+        // Igual que en la tienda: no cargamos variaciones. Mostramos el precio
+        // (rango) y "Seleccionar opciones" que lleva a la ficha del producto.
+        tiersHtml = tierRows(minQ, it.price, it.tiers_data);
+        buy = '<a class="crfs__cadd" href="'+it.url+'">Seleccionar opciones</a>';
       } else {
         buy = '<a class="crfs__cadd" href="'+it.url+'">Ver</a>';
       }
